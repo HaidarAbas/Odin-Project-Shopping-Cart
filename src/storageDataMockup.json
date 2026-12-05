@@ -1,0 +1,23 @@
+{
+  "_comment": "this is a mockup data structure. The real data will utilize the web storage api",
+  "guestCart": [
+    {
+      "id": 0,
+      "title": "shirt",
+      "price": 10,
+      "description": "t-shirt",
+      "category": "clothing",
+      "image": "http://example.com",
+      "quantity": 1
+    },
+    {
+      "id": 1,
+      "title": "ring",
+      "price": 70,
+      "description": "gold ring",
+      "category": "jewelry",
+      "image": "http://example.com",
+      "quantity": 1
+    }
+  ]
+}
