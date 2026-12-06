@@ -1,0 +1,35 @@
+.animationContainer {
+  position: relative;
+  height: 350px;
+  width: 300px;
+  padding: 10px;
+  /* border: 1px solid black; */
+}
+
+.imgFalling {
+  position: absolute;
+  width: 50px;
+  opacity: 0;
+  animation: 4s infinite ease-in-out fallAndSpin, 4s infinite fadeInOut;
+}
+
+@keyframes fallAndSpin {
+  from {
+    transform: translateY(0) rotate(0);
+  }
+  to {
+    transform: translateY(300px) rotate(2turn);
+  }
+}
+
+@keyframes fadeInOut {
+  0% {
+    opacity: 0;
+  }
+  30%, 80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
