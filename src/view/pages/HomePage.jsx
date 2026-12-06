@@ -1,4 +1,10 @@
-import { Group, Stack, Text, Title } from "@mantine/core";
+import { Container, Group, Image, Stack, Text, Title } from "@mantine/core";
+
+import PseudoRandomGenerator from "../../utils/PseudoRandomGenerator";
+import homeStyles from "../styles/homeStyles.module.css";
+
+const rndPos = new PseudoRandomGenerator(10, 8);
+const rndDel = new PseudoRandomGenerator(9, 8);
 
 export default function HomePage() {
   return (
@@ -22,7 +28,7 @@ function AboutStack() {
       <Title order={1}>Drop It!</Title>
       <Text mb={20} size="xl">Shop Till You Drop!</Text>
       <Text w={300}>{aboutText}</Text>
-      <Text pos="relative" top="200px">Click The Products Tab to Get See Our Range</Text>
+      <Text pos="relative" top="40px">Click The Products Tab to Get See Our Range</Text>
     </Stack>
   )
 }
@@ -30,7 +36,48 @@ function AboutStack() {
 function AnimationStack() {
   return (
     <Stack>
+      <FallingAnimationContainer />
       <Image src={'./src/assets/man-at-comp.svg'} w={300} pos="relative" left={10} />
     </Stack>
+  )
+}
+
+function FallingAnimationContainer() {
+  const imgURLs = [
+    './src/assets/bed.svg',
+    './src/assets/bicycle.svg',
+    './src/assets/electric.svg',
+    './src/assets/headphones.svg',
+    './src/assets/hoodie.svg',
+    './src/assets/shirt.svg',
+    './src/assets/shopping-bag.svg',
+    './src/assets/tablet.svg',
+  ];
+
+  return (
+    <Container className={homeStyles.animationContainer} >
+      {
+        imgURLs.map((url) => 
+          <FallingImage key={crypto.randomUUID()} src={url} />
+        )
+      }
+    </Container>
+  )
+}
+
+function FallingImage({src}) {
+  const validPos = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90];
+
+  const styles = {
+    left: `${validPos[rndPos.getRndNum()]}%`,
+    animationDelay: `${rndDel.getRndNum()}s`,
+  }
+
+  const handleAnimationIteration = (e) => {
+    e.currentTarget.style.left = `${validPos[rndPos.getRndNum()]}%`;
+  }
+
+  return (
+    <Image className={homeStyles.imgFalling} src={src} style={styles} onAnimationIteration={(e) => handleAnimationIteration(e)} />
   )
 }
