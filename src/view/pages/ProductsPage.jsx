@@ -12,12 +12,18 @@ export default function ProductsPage() {
   const [cart, setCart] = useState(myCart);
   const [productData, setProductData] = useState(null);
 
+  //effect to fetch sample products on mount
   useEffect(() => {
     getAllProducts()
       .then(data => {
         setProductData(data);
       });
   }, []);
+
+  //effect to sync cart state with cart in storage
+  useEffect(() => {
+    storageController.setCartInStorage(cart);
+  }, [cart]);
 
   return (
     <Container maw="75rem" miw="75rem" data-testid="products-page">
