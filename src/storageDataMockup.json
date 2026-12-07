@@ -1,6 +1,6 @@
 {
   "_comment": "this is a mockup data structure. The real data will utilize the web storage api",
-  "guestCart": [
+  "cart": [
     {
       "id": 0,
       "title": "shirt",
