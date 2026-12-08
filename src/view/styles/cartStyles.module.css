@@ -1,0 +1,17 @@
+.cartCard {
+  justify-content: space-between;
+}
+
+.cartCardSection1 {
+  flex-grow: 2;
+  flex-basis: 500px;
+  font-size: 0.9em;
+}
+
+.cartCardSection2 {
+  flex-grow: 1;
+}
+
+.cartCardSection3 {
+  flex-grow: 0;
+}
