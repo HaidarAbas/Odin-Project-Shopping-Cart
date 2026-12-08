@@ -6,6 +6,7 @@ import CartPage from "../src/view/pages/CartPage";
 import HomePage from "../src/view/pages/HomePage";
 import ProductsPage, { ProductCard } from "../src/view/pages/ProductsPage";
 import { M_Render, MR_Render, R_Render } from "./render";
+import { sampleProductObj } from "./testSamples";
 
 suite('Page Renders', () => {
   test('renders home page', () => {
@@ -24,21 +25,12 @@ suite('Page Renders', () => {
   });
 });
 
-suite('User Behavior', () => {
-  const sampleProduct = {
-    id: 1,
-    title: 't-shirt',
-    price: 10,
-    description:'mens white t-shirt',
-    category:"men's clothing",
-    image:"https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png",
-    quantity: 1,
-  }
+suite('Products Page', () => {
 
   test('quantity increase on button click', async () => {
     const user = userEvent.setup();
 
-    M_Render(<ProductCard product={sampleProduct} />);
+    M_Render(<ProductCard product={sampleProductObj} />);
     const button = screen.getByTestId('btn-raise-qty');
 
     await user.click(button);
@@ -49,7 +41,7 @@ suite('User Behavior', () => {
   test('quantity decrease on button click', async () => {
     const user = userEvent.setup();
 
-    M_Render(<ProductCard product={sampleProduct} />);
+    M_Render(<ProductCard product={sampleProductObj} />);
     const buttonRaise = screen.getByTestId('btn-raise-qty');
     const buttonLower = screen.getByTestId('btn-lower-qty');
 
@@ -57,5 +49,28 @@ suite('User Behavior', () => {
     await user.click(buttonLower);
 
     expect(screen.getByTestId('qty-display').textContent).toMatch('2');
+  });
+});
+
+suite('Cart Page', () => {
+
+  test('quantity increase by 1 on button click', async () => {
+
+  });
+
+  test('quantity decrease by 1 on button click', async () => {
+
+  });
+
+  test('product removed on button click', async () => {
+
+  });
+
+  test('cart cleared on button click', async () => {
+
+  });
+
+  test('total price rendered', () => {
+
   });
 });
