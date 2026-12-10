@@ -43,10 +43,17 @@ export const removeFromCartSingle = (product, cart) => {
 
   if (cartObj.some(p => p.id == prodObj.id)) {
     const existingProd = cartObj.find(p => p.id == prodObj.id);
-    existingProd.quantity = existingProd.quantity > 0 ? existingProd.quantity - 1 : existingProd.quantity;
+    existingProd.quantity = existingProd.quantity > 1 ? existingProd.quantity - 1 : existingProd.quantity;
   } else {
     cartObj.push(prodObj);
   }
 
   return JSON.stringify(cartObj);
+}
+
+export const getTotalPrice = (cart) => {
+  const cartObj = JSON.parse(cart);
+  const tp = cartObj.reduce((acc, cv) => acc + (cv.price * cv.quantity), 0);
+
+  return new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(tp);
 }
