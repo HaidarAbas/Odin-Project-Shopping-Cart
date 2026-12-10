@@ -1,9 +1,10 @@
 export const getCartFromStorage = () => {
-  return sessionStorage.getItem('cart');
+  const r = sessionStorage.getItem('cart') ?? '[]';
+  return r;
 }
 
-export const setCartInStorage = (cartObject) => {
-  sessionStorage.setItem('cart', cartObject);
+export const setCartInStorage = (cart) => {
+  sessionStorage.setItem('cart', cart);
 }
 
 export const removeCartFromStorage = () => {
