@@ -6,10 +6,8 @@ import * as storageController from "../../controller/storageController";
 import getAllProducts from "../../utils/fetchProducts";
 import productStyles from "../styles/productStyles.module.css";
 
-const myCart = storageController.getCartFromStorage() ?? '[]';
-
-export default function ProductsPage() {
-  const [cart, setCart] = useState(myCart);
+export default function ProductsPage({userCart = storageController.getCartFromStorage()}) {
+  const [cart, setCart] = useState(userCart);
   const [productData, setProductData] = useState(null);
 
   //effect to fetch sample products on mount
@@ -41,7 +39,7 @@ export default function ProductsPage() {
   )
 }
 
-function ProductCard({product, cart, setCart}) {
+export function ProductCard({product, cart, setCart}) {
   const [quantity, setQuantity] = useState(0);
   const price = new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(product.price);
 
