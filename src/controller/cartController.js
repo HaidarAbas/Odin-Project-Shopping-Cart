@@ -57,3 +57,10 @@ export const getTotalPrice = (cart) => {
 
   return new Intl.NumberFormat('en-US', {style: 'currency', currency: 'USD'}).format(tp);
 }
+
+export const getSize = (cart) => {
+  const cartObj = JSON.parse(cart);
+  const s = cartObj.reduce((acc, cv) => acc + cv.quantity, 0);
+
+  return s;
+}
