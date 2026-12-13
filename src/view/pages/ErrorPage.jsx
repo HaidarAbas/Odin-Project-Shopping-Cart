@@ -1,8 +1,8 @@
-import { Button, Center, EmptyState, MantineProvider } from "@mantine/core";
+import { Button, Center, EmptyState, Image, MantineProvider } from "@mantine/core";
 import { Link } from "react-router";
 
 export default function ErrorPage() {
-  const icon = null; //to be replaced with <Image /> component
+  const icon = <Image src={'./src/assets/magnify.svg'} h={80}/>
 
   return (
     <MantineProvider>
@@ -12,7 +12,7 @@ export default function ErrorPage() {
             Oops! This page doesn't exist. Click the button below to navigate back to the front page.
           </EmptyState.Description>
           <EmptyState.Actions>
-            <Button variant="light" color="blue" component={Link} to='/'>Home</Button>
+            <Button variant="light" color="blue" size="md" component={Link} to='/'>Home</Button>
           </EmptyState.Actions>
         </EmptyState>
       </Center>
