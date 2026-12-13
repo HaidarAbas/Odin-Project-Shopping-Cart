@@ -21,6 +21,7 @@ export default function ProductsPage({userCart = storageController.getCartFromSt
   //effect to sync cart state with cart in storage
   useEffect(() => {
     storageController.setCartInStorage(cart);
+    window.dispatchEvent(new Event('storage'));
   }, [cart]);
 
   return (

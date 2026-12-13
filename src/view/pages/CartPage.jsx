@@ -13,6 +13,7 @@ export default function CartPage({userCart = storageController.getCartFromStorag
   //effect to sync cart state with cart in storage
   useEffect(() => {
     storageController.setCartInStorage(cart);
+    window.dispatchEvent(new Event('storage'));
   }, [cart]);
 
   const handleClickClear = () => {
