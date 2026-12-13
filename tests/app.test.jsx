@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { expect, suite, test } from "vitest";
 
 import CartPage from "../src/view/pages/CartPage";
+import ErrorPage from "../src/view/pages/ErrorPage";
 import HomePage from "../src/view/pages/HomePage";
 import ProductsPage, { ProductCard } from "../src/view/pages/ProductsPage";
 import { M_Render, MR_Render } from "./render";
@@ -22,6 +23,11 @@ suite('Page Renders', () => {
   test('renders cart page', () => {
     MR_Render(<CartPage />);
     expect(screen.getByTestId('cart-page')).toBeVisible();
+  });
+
+  test('renders error page', () => {
+    MR_Render(<ErrorPage />);
+    expect(screen.getByTestId('error-page')).toBeVisible();
   });
 });
 
