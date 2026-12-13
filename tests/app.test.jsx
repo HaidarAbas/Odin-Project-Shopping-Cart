@@ -102,4 +102,15 @@ suite('Cart Page', () => {
     M_Render(<CartPage userCart={testSamples.sampleCartStr} />);
     expect(screen.getByTestId('cart-total-price').textContent).toMatch('Total: $210.00');
   });
+
+  test('total price rendered correctly after button click', async () => {
+    const user = userEvent.setup();
+
+    M_Render(<CartPage userCart={testSamples.sampleCartStr} />);
+    const buttonRaise = screen.getAllByTestId('btn-cart-add')[0];
+
+    await user.click(buttonRaise);
+
+    expect(screen.getByTestId('cart-total-price').textContent).toMatch('Total: $220.00');
+  });
 });
