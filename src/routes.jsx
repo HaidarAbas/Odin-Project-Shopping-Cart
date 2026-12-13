@@ -8,7 +8,7 @@ const routes = [
   {
     path: '/',
     Component: App,
-    ErrorElement: <ErrorPage />,
+    errorElement: <ErrorPage />,
     children: [
       {
         index: true,
