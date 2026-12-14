@@ -1,10 +1,10 @@
 import { Button, Card, Container, EmptyState, Group, Image, Modal, Stack, Text } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
 import { useEffect, useState } from "react";
 
 import * as cartController from "../../controller/cartController";
 import * as storageController from "../../controller/storageController";
 import cartStyles from "../styles/cartStyles.module.css"
-import { useDisclosure } from "@mantine/hooks";
 
 export default function CartPage({userCart = storageController.getCartFromStorage()}) {
   const [cart, setCart] = useState(userCart);
@@ -83,7 +83,7 @@ function CartCard({product, cart, setCart}) {
 }
 
 function EmptyCartState() {
-  const icon = <Image src='./src/assets/cart-outline.svg' h={60}/>;
+  const icon = <Image src='./assets/cart-outline.svg' h={60}/>;
 
   return (
     <EmptyState title="Your Cart is Empty" icon={icon} mt={80} size="xl" data-testid="cart-empty-state">

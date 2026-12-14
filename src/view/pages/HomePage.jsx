@@ -37,22 +37,23 @@ function AnimationStack() {
   return (
     <Stack>
       <FallingAnimationContainer />
-      <Image src={'./src/assets/man-at-comp.svg'} w={300} pos="relative" left={10} />
+      <Image src={'./assets/man-at-comp.svg'} w={300} pos="relative" left={10} />
     </Stack>
   )
 }
 
 function FallingAnimationContainer() {
   const imgURLs = [
-    './src/assets/bed.svg',
-    './src/assets/bicycle.svg',
-    './src/assets/electric.svg',
-    './src/assets/headphones.svg',
-    './src/assets/hoodie.svg',
-    './src/assets/shirt.svg',
-    './src/assets/shopping-bag.svg',
-    './src/assets/tablet.svg',
+    './assets/bed.svg',
+    './assets/bicycle.svg',
+    './assets/electric.svg',
+    './assets/headphones.svg',
+    './assets/hoodie.svg',
+    './assets/shirt.svg',
+    './assets/shopping-bag.svg',
+    './assets/tablet.svg',
   ];
+  console.log(import.meta.env);
 
   return (
     <Container className={homeStyles.animationContainer} >

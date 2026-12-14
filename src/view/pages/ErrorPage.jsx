@@ -2,7 +2,7 @@ import { Button, Center, EmptyState, Image, MantineProvider } from "@mantine/cor
 import { Link } from "react-router";
 
 export default function ErrorPage() {
-  const icon = <Image src={'./src/assets/magnify.svg'} h={80}/>
+  const icon = <Image src={'./assets/magnify.svg'} h={80}/>
 
   return (
     <MantineProvider>
