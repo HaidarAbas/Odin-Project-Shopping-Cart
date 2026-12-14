@@ -53,7 +53,6 @@ function FallingAnimationContainer() {
     './assets/shopping-bag.svg',
     './assets/tablet.svg',
   ];
-  console.log(import.meta.env);
 
   return (
     <Container className={homeStyles.animationContainer} >
