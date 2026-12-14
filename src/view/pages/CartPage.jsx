@@ -1,9 +1,10 @@
-import { Button, Card, Container, EmptyState, Group, Image, Stack, Text } from "@mantine/core";
+import { Button, Card, Container, EmptyState, Group, Image, Modal, Stack, Text } from "@mantine/core";
 import { useEffect, useState } from "react";
 
 import * as cartController from "../../controller/cartController";
 import * as storageController from "../../controller/storageController";
 import cartStyles from "../styles/cartStyles.module.css"
+import { useDisclosure } from "@mantine/hooks";
 
 export default function CartPage({userCart = storageController.getCartFromStorage()}) {
   const [cart, setCart] = useState(userCart);
@@ -25,7 +26,7 @@ export default function CartPage({userCart = storageController.getCartFromStorag
       <Text mb={10}>Items in your cart are listed below</Text>
       <Group justify="space-between" m="20px 0">
         <Group>
-          <Button variant="light">Checkout</Button>
+          <Checkout emptyCart={cartArr.length <= 0} totalPrice={totalPrice} />
           <Text data-testid="cart-total-price">{`Total: ${totalPrice}`}</Text>
         </Group>
         <Button variant="filled" color="red" data-testid="btn-cart-clear" onClick={handleClickClear}>Clear All</Button>
@@ -90,5 +91,34 @@ function EmptyCartState() {
         Your shopping cart is empty! Click on the <b>Products</b> tab above to browse our range!
       </EmptyState.Description>
     </EmptyState>
+  )
+}
+
+function Checkout({emptyCart, totalPrice}) {
+  const [opened, { open, close }] = useDisclosure(false);
+
+  const handleClick = () => {
+    if (emptyCart) {
+      return;
+    }
+
+    open();
+  }
+
+  return (
+    <>
+      <Modal opened={opened} onClose={close} title="Checkout" centered>
+        <Text mb={20}>
+          &#127881;&#127881;&#127881;&#127881;Thank you for shopping with us!&#127881;&#127881;&#127881;&#127881;
+        </Text>
+        <Text>
+          Your total comes to: {totalPrice}
+        </Text>
+      </Modal>
+
+      <Button variant="light" onClick={handleClick}>
+        Checkout
+      </Button>
+    </>
   )
 }
